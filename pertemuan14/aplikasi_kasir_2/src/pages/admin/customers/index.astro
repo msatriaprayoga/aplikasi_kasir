@@ -1,0 +1,57 @@
+---
+import AdminLayout from "../../../layouts/AdminLayout.astro";
+
+//mengambil ip a dari 
+
+const resp=await fetch('http://localhost:3000/users');
+
+const customers=await resp.json();
+---
+
+<AdminLayout>
+    <div class="flex justify-between items-center">
+        <h1>List customer</h1>
+        <a href="/admin/customers/create">Create a new customers</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <td>Name</td>
+                <td>Email</td>
+                <td>Action</td>
+            </tr>
+        </thead>
+        <tbody>
+            {customers.map((customer:any)=>(
+                <tr>
+                    <td>{customer.name}</td>
+                    <td>{customer.email}</td>
+                    <td>
+                        <div class="flex">
+                            <a href={`/admin/customers/edit/${customer.id}`}>Edit</a>
+                            <button onclick={`deleteItem(${customer.id})`}>Delete</button>
+                        </div>
+                    </td>
+                    {/* <td>
+                        <a href={`/admin/customers/edit/${customer.id}`}>Edit</a>
+                        <button onclick={'deleteItem(${customer.id})'}>Delete</button>
+                    </td>*/}
+                </tr>
+            ))}
+        </tbody>
+    </table>
+</AdminLayout>
+
+<script is:inline>
+    async function deleteItem (id) {
+        if(confirm("apakah anda yakin?")){
+            await fetch(`http://localhost:3000/users/${id}`,{
+                method:'DELETE'
+            })
+
+            location.reload()
+        }
+        
+    }
+</script>

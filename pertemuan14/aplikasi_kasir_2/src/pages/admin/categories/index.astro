@@ -1,0 +1,51 @@
+---
+import AdminLayout from "../../../layouts/AdminLayout.astro";
+
+const resp =await fetch(`http://localhost:3000/categories`);
+const categories = await resp.json();
+---
+
+<AdminLayout>
+    <div class="flex justify-between items-center">
+        <h1>List categ</h1>
+        <a href="/admin/categories/create">Create a new categories</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            {categories.map((categories:any)=>(
+                <tr>
+                    <td>{categories.name}</td>
+                    <td>
+                        <div class="flex">
+                            <a href={`/admin/categories/edit/${categories.id}`}>Edit</a>
+                            <button onclick={`deleteItem(${categories.id})`}>Delete</button>
+                        </div>
+                    </td>
+                    {/* <td>
+                        <a href={`/admin/customers/edit/${customer.id}`}>Edit</a>
+                        <button onclick={'deleteItem(${customer.id})'}>Delete</button>
+                    </td>*/}
+                </tr>
+            ))}
+        </tbody>
+    </table>
+</AdminLayout>
+
+<script is:inline>
+    async function deleteItem (id) {
+        if(confirm("apakah anda yakin?")){
+            await fetch(`http://localhost:3000/categories/${id}`,{
+                method:'DELETE'
+            })
+
+            location.reload()
+        }
+        
+    }
+</script>

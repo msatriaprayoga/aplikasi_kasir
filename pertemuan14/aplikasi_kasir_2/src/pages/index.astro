@@ -1,0 +1,41 @@
+---
+import WebLayout from '../layouts/WebLayout.astro';
+
+const resp = await fetch("http://localhost:3000/categories");
+const categories = await resp.json();
+
+const respProducts = await fetch("http://localhost:3000/products");
+const products = await respProducts.json();
+---
+<WebLayout>
+  <div class="container mx-auto py-16">
+    <div class="flex">
+      <h3 class="text-3xl font-bold">Categories</h3>
+    </div>
+  </div>
+
+  <div class="flex mt-10 items-center gap-6">
+    {categories.map((cat:any)=>(
+      <a href={`/categories/${cat.id}`} class="group">
+      <div class="p-10 border border-gray-200 rounded shadow group-hover:bg-black group-hover:text-white group-hover:scale-x-125">
+        <h3>{cat.name}</h3>
+      </div>
+      </a>
+    ))}
+  </div>
+
+  <div class="container mx-auto py-16">
+    <h3 class="text-3xl font-bold">Products</h3>
+
+    <div class="grid grid-cols-4 gap-6">
+      {products.map((prod:any)=>(
+        <a href={`/product/${prod.id}`} class="group">
+          <div class="p-4 border border-gray-200 group-hover:-translate-y-1.5 transition-all">
+            <h3 class="text-2xl font-semibold">{prod.name}</h3>
+            <p class="text-green-700 font-bold text-xl">{prod.price}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</WebLayout>
